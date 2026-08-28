@@ -1,0 +1,56 @@
+{{define "content"}}
+<article class="board-detail">
+    <div class="board-detail-meta">
+        <span class="badge {{if .Board.IsPrivate}}badge-private{{else}}badge-public{{end}}">
+            {{if .Board.IsPrivate}}Private{{else}}Public{{end}}
+        </span>
+        <span class="board-detail-author">Written by {{.Board.AuthorUsername}}</span>
+        <span class="board-detail-date">{{formatDate .Board.CreatedAt}}</span>
+    </div>
+
+    <h1 class="board-detail-title">{{.Board.Title}}</h1>
+
+    {{if .Board.HasImage}}
+        <img src="{{.Board.ImagePath}}" alt="{{.Board.Title}}" class="board-detail-image">
+    {{end}}
+
+    <div class="board-detail-content">{{.Board.Content}}</div>
+
+    {{if eq .CurrentUserID .Board.AuthorID}}
+        <form action="/weblog/{{.Board.ID}}/delete" method="POST"
+              onsubmit="return confirm('Are you sure you want to delete this post? This action cannot be undone.');"
+              class="delete-form">
+            <button type="submit" class="btn btn-danger">Delete Post</button>
+        </form>
+    {{end}}
+</article>
+
+<section class="comments-section">
+    <h2>Comments ({{len .Comments}})</h2>
+
+    {{if .CurrentUsername}}
+        <form action="/weblog/{{.Board.ID}}/comments" method="POST" class="comment-form">
+            <textarea name="content" rows="3" placeholder="Got something to say? Drop a comment..." required></textarea>
+            <button type="submit" class="btn btn-accent">Post Comment</button>
+        </form>
+    {{else}}
+        <p class="comment-login-prompt"><a href="/login">Log in</a> to join the conversation</p>
+    {{end}}
+
+    <div class="comment-list">
+        {{if not .Comments}}
+            <p class="empty-state-inline">No comments yet. Be the first to break the silence!</p>
+        {{else}}
+            {{range .Comments}}
+            <div class="comment-item">
+                <div class="comment-item-header">
+                    <span class="comment-author">{{.AuthorUsername}}</span>
+                    <span class="comment-date">{{formatDate .CreatedAt}}</span>
+                </div>
+                <p class="comment-content">{{.Content}}</p>
+            </div>
+            {{end}}
+        {{end}}
+    </div>
+</section>
+{{end}}

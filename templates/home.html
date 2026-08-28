@@ -1,0 +1,35 @@
+{{define "content"}}
+<section class="feed-header">
+    <h1>Latest Stories</h1>
+    <p class="feed-subtitle">Everything you've written or have permission to read, all in one place.</p>
+</section>
+
+{{if not .Boards}}
+    <div class="empty-state">
+        <p>It's a little quiet around here... No posts yet!</p>
+        {{if .CurrentUsername}}
+            <a href="/weblog/new" class="btn btn-accent">Be the First to Write Something</a>
+        {{end}}
+    </div>
+{{else}}
+    <div class="board-grid">
+        {{range .Boards}}
+        <a href="/weblog/{{.ID}}" class="board-card">
+            {{if .HasImage}}
+                <div class="board-card-image" style="background-image: url('{{.ImagePath}}')"></div>
+            {{end}}
+            <div class="board-card-body">
+                <div class="board-card-meta">
+                    <span class="badge {{if .IsPrivate}}badge-private{{else}}badge-public{{end}}">
+                        {{if .IsPrivate}}Private{{else}}Public{{end}}
+                    </span>
+                    <span class="board-card-author">{{.AuthorUsername}}</span>
+                </div>
+                <h2 class="board-card-title">{{.Title}}</h2>
+                <p class="board-card-excerpt">{{truncate .Content 140}}</p>
+            </div>
+        </a>
+        {{end}}
+    </div>
+{{end}}
+{{end}}

@@ -1,0 +1,44 @@
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goraz | Write. Share. Connect.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="logo">
+                <span class="logo-mark">G</span>
+                <span class="logo-text">Goraz</span>
+            </a>
+            <nav class="main-nav">
+                {{if .CurrentUsername}}
+                    <a href="/weblog/new" class="nav-link nav-link-accent">+ New Post</a>
+                    <span class="nav-user">{{.CurrentUsername}}</span>
+                    <form action="/logout" method="POST" class="inline-form">
+                        <button type="submit" class="nav-link nav-link-ghost">Log Out</button>
+                    </form>
+                {{else}}
+                    <a href="/login" class="nav-link">Log In</a>
+                    <a href="/register" class="nav-link nav-link-accent">Sign Up</a>
+                {{end}}
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        {{template "content" .}}
+    </main>
+
+    <footer class="site-footer">
+        <p>Goraz — A simple place to write, share, and be heard.</p>
+    </footer>
+</body>
+</html>
+{{end}}

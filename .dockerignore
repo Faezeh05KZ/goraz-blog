@@ -1,0 +1,6 @@
+.env
+.git
+.gitignore
+*.md
+static/uploads/*
+!static/uploads/.gitkeep

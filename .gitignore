@@ -1,0 +1,10 @@
+.env
+/goraz
+goraz.exe
+static/uploads/*
+!static/uploads/.gitkeep
+*.test
+*.out
+.vscode/
+.idea/
+*.swp

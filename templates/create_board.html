@@ -1,0 +1,43 @@
+{{define "content"}}
+<div class="editor-page">
+    <h1>Write Something New</h1>
+    {{if .Error}}<p class="form-error">{{.Error}}</p>{{end}}
+
+    <form action="/weblog/new" method="POST" enctype="multipart/form-data" class="editor-form">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" value="{{.Title}}" required autofocus>
+
+        <label for="content">Your Story</label>
+        <textarea id="content" name="content" rows="10" required>{{.Content}}</textarea>
+
+        <label for="image">Add an Image (optional)</label>
+        <input type="file" id="image" name="image" accept="image/png, image/jpeg, image/gif, image/webp">
+
+        <fieldset class="privacy-fieldset">
+            <legend>Who can see it?</legend>
+            <label class="radio-option">
+                <input type="radio" name="privacy_status" value="public" checked onchange="togglePrivateOptions(false)">
+                Public — Let everyone read it
+            </label>
+            <label class="radio-option">
+                <input type="radio" name="privacy_status" value="private" onchange="togglePrivateOptions(true)">
+                Private — Just the people you choose
+            </label>
+        </fieldset>
+
+        <div id="share-section" class="share-section" style="display: none;">
+            <label for="shared_usernames">Share it with (separate usernames with commas)</label>
+            <input type="text" id="shared_usernames" name="shared_usernames" placeholder="e.g. sara, ali_reza">
+        </div>
+
+        <button type="submit" class="btn btn-accent btn-full">Publish Post</button>
+    </form>
+</div>
+
+<script>
+
+function togglePrivateOptions(isPrivate) {
+        document.getElementById('share-section').style.display = isPrivate ? 'block' : 'none';
+    }
+</script>
+{{end}}

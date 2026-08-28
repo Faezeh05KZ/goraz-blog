@@ -1,0 +1,19 @@
+{{define "content"}}
+<div class="auth-page">
+    <div class="auth-card">
+        <span class="eyebrow">Welcome Back</span>
+        <h1>Log In to Goraz</h1>
+        {{if .Error}}<p class="form-error">{{.Error}}</p>{{end}}
+        <form action="/login" method="POST" class="auth-form">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" value="{{.Username}}" required autofocus>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit" class="btn btn-accent btn-full">Log In</button>
+        </form>
+        <p class="auth-switch">New around here? <a href="/register">Create an account</a></p>
+    </div>
+</div>
+{{end}}
